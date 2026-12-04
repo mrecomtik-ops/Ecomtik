@@ -1,0 +1,33 @@
+name: Ecomtik Cinematic Live Action Reel V2
+on:
+  pull_request:
+    paths:
+      - "video-production/render_cinematic_v2.py"
+      - ".github/workflows/ecomtik-cinematic-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cinematic-render:
+    name: Full-HD real footage and voiceover render
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install open-source render dependencies
+        run: python -m pip install --quiet Pillow numpy imageio-ffmpeg edge-tts gTTS
+      - name: Render 1080x1920 live-action Ecomtik promotional video
+        run: python video-production/render_cinematic_v2.py
+      - name: Publish private downloadable video artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecomtik-cinematic-v2-1080p
+          path: |
+            video-production/output_cinematic_v2/Ecomtik_Amazon_Management_Cinematic_V2.mp4
+            video-production/output_cinematic_v2/Ecomtik_Cinematic_V2_Storyboard.jpg
+            video-production/output_cinematic_v2/render_report.json
+            video-production/output_cinematic_v2/footage_license_sources.txt
+          retention-days: 30
