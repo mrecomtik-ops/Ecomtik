@@ -1,0 +1,33 @@
+name: Ecomtik Live-Action V3 — Premium Brand Management Video
+on:
+  pull_request:
+    paths:
+      - "video-production/render_v3.py"
+      - ".github/workflows/ecomtik-live-action-v3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render real filmed footage with transparent logo
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install open-source video rendering dependencies
+        run: python -m pip install --quiet Pillow numpy imageio-ffmpeg edge-tts
+      - name: Render and verify new promotional video
+        run: python video-production/render_v3.py
+      - name: Save video and QA storyboard
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ecomtik-Premium-Live-Action-V3
+          path: |
+            video-production/output_v3/Ecomtik_Brand_Management_Live_Action_V3.mp4
+            video-production/output_v3/Ecomtik_V3_Storyboard.jpg
+            video-production/output_v3/render_report.json
+            video-production/output_v3/footage_sources.txt
+          retention-days: 45
