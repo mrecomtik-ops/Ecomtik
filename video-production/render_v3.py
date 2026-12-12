@@ -32,8 +32,8 @@ STOCK=[
   dict(id='ads',page='https://www.pexels.com/video/looking-at-graphs-using-a-laptop-7947507/',
        url='https://videos.pexels.com/video-files/7947507/7947507-hd_1920_1080_30fps.mp4',
        title='ADS & ANALYTICS',accent='WITHOUT THE GUESSWORK',detail='Review spend. Track priorities.'),
-  dict(id='product',page='https://www.pexels.com/video/man-doing-a-product-shoot-7287509/',
-       url='https://videos.pexels.com/video-files/7287509/7287509-uhd_2560_1440_25fps.mp4',
+  dict(id='product',page='https://www.pexels.com/video/woman-taking-a-photo-7667432/',
+       url='https://videos.pexels.com/video-files/7667432/7667432-uhd_1440_2732_25fps.mp4',
        title='PRODUCT CONTENT',accent='THAT GETS ATTENTION',detail='Listings. Images. Search relevance.'),
   dict(id='team',page='https://www.pexels.com/video/business-people-having-a-meeting-while-using-laptop-8141304/',
        url='https://videos.pexels.com/video-files/8141304/8141304-uhd_1440_2560_25fps.mp4',
@@ -77,6 +77,12 @@ def logo_lockup():
     mb=mark.getbbox();wb=word.getbbox()
     if not mb or not wb:raise ValueError('Official logo could not be separated')
     mark=mark.crop(mb);word=word.crop(wb)
+    # Trim stray thin strokes below the symbol without changing its main shape.
+    alpha_mark=np.asarray(mark.getchannel('A'))
+    coverage=(alpha_mark>48).sum(axis=1)
+    strong=np.flatnonzero(coverage>max(32,int(coverage.max()*.18)))
+    if len(strong)>0 and strong[-1]+6<mark.height:
+        mark=mark.crop((0,0,mark.width,int(strong[-1])+7))
     m=np.array(mark,dtype=np.uint8)
     # Keep orange brand mark; lighten its dark triangle for dark footage.
     dark=(m[:,:,0]<135)&(m[:,:,1]<135)&(m[:,:,2]<135)&(m[:,:,3]>0)
