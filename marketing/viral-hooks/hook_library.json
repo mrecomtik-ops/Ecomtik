@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "brand": {
+    "name": "Ecomtik",
+    "website": "ecomtik.com",
+    "whatsapp": "+971 56 167 7408",
+    "email": "mr.ecomtik@gmail.com",
+    "whatsapp_link": "https://wa.me/971561677408",
+    "logo_repository_path": "public/images/ecomtik.png",
+    "primary": "#0B1A33",
+    "accent": "#F5A623"
+  },
+  "assets": {
+    "shocked": {
+      "source_page": "https://www.pexels.com/video/shocked-man-looking-at-the-screen-6962693/",
+      "url": "https://videos.pexels.com/video-files/6962693/6962693-hd_1920_1080_25fps.mp4"
+    },
+    "angry": {
+      "source_page": "https://www.pexels.com/video/man-is-shouting-while-working-7792453/",
+      "url": "https://videos.pexels.com/video-files/7792453/7792453-hd_1920_1080_25fps.mp4"
+    },
+    "happy": {
+      "source_page": "https://www.pexels.com/video/a-happy-woman-celebrating-at-an-office-8873324/",
+      "url": "https://videos.pexels.com/video-files/8873324/8873324-hd_1080_1920_25fps.mp4"
+    },
+    "celebrate": {
+      "source_page": "https://www.pexels.com/video/happy-man-using-laptop-7792311/",
+      "url": "https://videos.pexels.com/video-files/7792311/7792311-hd_1920_1080_25fps.mp4"
+    },
+    "analytics": {
+      "source_page": "https://www.pexels.com/video/looking-at-graphs-using-a-laptop-7947507/",
+      "url": "https://videos.pexels.com/video-files/7947507/7947507-hd_1920_1080_30fps.mp4"
+    },
+    "team": {
+      "source_page": "https://www.pexels.com/video/business-people-having-a-meeting-while-using-laptop-8141304/",
+      "url": "https://videos.pexels.com/video-files/8141304/8141304-uhd_1440_2560_25fps.mp4"
+    },
+    "packing": {
+      "source_page": "https://www.pexels.com/video/women-preparing-orders-7855141/",
+      "url": "https://videos.pexels.com/video-files/7855141/7855141-uhd_2560_1440_25fps.mp4"
+    },
+    "product": {
+      "source_page": "https://www.pexels.com/video/man-doing-a-product-shoot-7287509/",
+      "url": "https://videos.pexels.com/video-files/7287509/7287509-uhd_2560_1440_25fps.mp4"
+    }
+  },
+  "versions": [
+    {
+      "id": "01-ppc-panic",
+      "offer": "management",
+      "caption": "POV: checking Amazon PPC spend before coffee. Ads, listings and stock all need coordination. Ecomtik helps you manage your Amazon brand. Talk to us: https://wa.me/971561677408 #AmazonPPC #AmazonBrandManagement #Ecomtik",
+      "segments": [
+        {
+          "asset": "shocked",
+          "seconds": 2.2,
+          "eyebrow": "POV: AMAZON SELLER",
+          "title": "YOU CHECK YOUR AD SPEND...",
+          "subtitle": "Before your first coffee."
+        },
+        {
+          "asset": "angry",
+          "seconds": 2.3,
+          "eyebrow": "THE GROUP CHAT",
+          "title": "ADS: SPENDING. ME: PANICKING.",
+          "subtitle": "Every setting needs attention."
+        },
+        {
+          "asset": "analytics",
+          "seconds": 3.2,
+          "eyebrow": "THE PLOT TWIST",
+          "title": "A CLEARER PPC PLAN HELPS",
+          "subtitle": "Less guessing. Better decisions."
+        },
+        {
+          "asset": "team",
+          "seconds": 3.5,
+          "eyebrow": "THE ECOMTIK APPROACH",
+          "title": "MANAGE THE WHOLE BRAND",
+          "subtitle": "Listings, PPC and operations."
+        }
+      ],
+      "end": {
+        "seconds": 4.6,
+        "headline": "LET'S TALK AMAZON.",
+        "subheadline": "Book an Amazon Brand Review",
+        "cta": "WHATSAPP"
+      }
+    },
+    {
+      "id": "02-inventory-plot-twist",
+      "offer": "management",
+      "caption": "When your Amazon listing is ready… but your stock plan isn't. Inventory coordination and Amazon listings deserve one plan. Ask Ecomtik: https://wa.me/971561677408 #AmazonFBA #InventoryManagement #Ecomtik",
+      "segments": [
+        {
+          "asset": "happy",
+          "seconds": 2.3,
+          "eyebrow": "AMAZON SELLER MOMENT",
+          "title": "THE LISTING FINALLY GOES LIVE",
+          "subtitle": "Celebration mode: ON."
+        },
+        {
+          "asset": "shocked",
+          "seconds": 2.2,
+          "eyebrow": "THEN YOU CHECK INVENTORY",
+          "title": "AVAILABLE STOCK: ZERO",
+          "subtitle": "Well, that's a plot twist."
+        },
+        {
+          "asset": "packing",
+          "seconds": 3.3,
+          "eyebrow": "REALITY CHECK",
+          "title": "DON'T FORGET OPERATIONS",
+          "subtitle": "Stock coordination matters."
+        },
+        {
+          "asset": "team",
+          "seconds": 3.5,
+          "eyebrow": "THE ECOMTIK APPROACH",
+          "title": "LISTINGS + INVENTORY + PPC",
+          "subtitle": "One coordinated plan."
+        }
+      ],
+      "end": {
+        "seconds": 4.6,
+        "headline": "LESS CHAOS. MORE CLARITY.",
+        "subheadline": "Discuss Amazon Brand Management",
+        "cta": "WHATSAPP"
+      }
+    },
+    {
+      "id": "03-brand-launch-vibes",
+      "offer": "launch",
+      "caption": "POV: 'I'm launching my Amazon brand next week.' Supplier: 'Where are the product samples?' Research, sourcing and costs come before inventory. Talk to Ecomtik: https://wa.me/971561677408 #AmazonPrivateLabel #AmazonBrandLaunch #Ecomtik",
+      "segments": [
+        {
+          "asset": "celebrate",
+          "seconds": 2.3,
+          "eyebrow": "NEW BRAND FOUNDER",
+          "title": "I'M LAUNCHING NEXT WEEK!",
+          "subtitle": "Confidence level: 100%."
+        },
+        {
+          "asset": "shocked",
+          "seconds": 2.2,
+          "eyebrow": "YOUR SUPPLIER ASKS",
+          "title": "WHAT ABOUT THE SAMPLES?",
+          "subtitle": "Confidence level: buffering..."
+        },
+        {
+          "asset": "product",
+          "seconds": 3.2,
+          "eyebrow": "THE SMARTER START",
+          "title": "RESEARCH. SAMPLES. COSTS.",
+          "subtitle": "Validate the details before inventory."
+        },
+        {
+          "asset": "packing",
+          "seconds": 3.5,
+          "eyebrow": "BUILD IT PROPERLY",
+          "title": "LAUNCH WITH A REAL PLAN",
+          "subtitle": "Ecomtik helps coordinate the launch."
+        }
+      ],
+      "end": {
+        "seconds": 4.6,
+        "headline": "BUILD YOUR AMAZON BRAND.",
+        "subheadline": "Discuss Your Launch With Ecomtik",
+        "cta": "WHATSAPP"
+      }
+    }
+  ],
+  "extra_hook_ideas": [
+    "POV: Your Amazon PPC dashboard has more tabs than your browser.",
+    "Expectation vs reality: launching a brand and discovering freight, samples, and paperwork.",
+    "When you finally fix an Amazon listing… and find another SKU to optimize.",
+    "Confession: we thought managing ads was the same as managing a brand.",
+    "Myth: every trending product is a safe private-label business.",
+    "Stop changing bids just because yesterday was slow.",
+    "Who else checks Amazon inventory before breakfast?",
+    "The product photos looked great. The landed-cost calculation did not.",
+    "Founder: we're ready. Supplier: where are the samples?",
+    "Plot twist: operations matter as much as PPC.",
+    "That feeling when you finally reconcile your stock numbers.",
+    "The unglamorous part of an Amazon launch is the most important."
+  ]
+}
