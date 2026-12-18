@@ -176,7 +176,7 @@ def part(v,x,i):
         "eq=contrast=1.05:saturation=1.08[real];"
         "[1:v]format=rgba,fade=t=in:st=0:d=0.09:alpha=1[art];"
         "[real][art]overlay=0:0:shortest=1,format=yuv420p[v]")
-    cmd([FFMPEG,'-hide_banner','-loglevel','error','-y','-ss','0.5',
+    cmd([FFMPEG,'-hide_banner','-loglevel','error','-y','-ss',DB['assets'][x['asset']].get('start_second',0.5),
          '-i',clip,'-loop','1','-framerate',FPS,'-i',art,
          '-filter_complex',ff,'-map','[v]','-t',x['seconds'],
          '-an','-c:v','libx264','-preset','veryfast','-crf','22',
