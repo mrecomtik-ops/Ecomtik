@@ -21,7 +21,8 @@
     },
     "happy": {
       "source_page": "https://www.pexels.com/video/a-happy-woman-celebrating-at-an-office-8873324/",
-      "url": "https://videos.pexels.com/video-files/8873324/8873324-hd_1080_1920_25fps.mp4"
+      "url": "https://videos.pexels.com/video-files/8873324/8873324-hd_1080_1920_25fps.mp4",
+      "start_second": 4.5
     },
     "celebrate": {
       "source_page": "https://www.pexels.com/video/happy-man-using-laptop-7792311/",
@@ -40,8 +41,9 @@
       "url": "https://videos.pexels.com/video-files/7855141/7855141-uhd_2560_1440_25fps.mp4"
     },
     "product": {
-      "source_page": "https://www.pexels.com/video/man-doing-a-product-shoot-7287509/",
-      "url": "https://videos.pexels.com/video-files/7287509/7287509-uhd_2560_1440_25fps.mp4"
+      "source_page": "https://www.pexels.com/video/woman-taking-picture-of-a-shoe-7854907/",
+      "url": "https://videos.pexels.com/video-files/7854907/7854907-uhd_1440_2538_25fps.mp4",
+      "start_second": 0.8
     }
   },
   "versions": [
