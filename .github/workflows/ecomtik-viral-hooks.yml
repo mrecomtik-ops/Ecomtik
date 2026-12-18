@@ -1,0 +1,71 @@
+name: Ecomtik Viral Hook Video Factory
+
+on:
+  pull_request:
+    paths:
+      - "marketing/viral-hooks/**"
+      - ".github/workflows/ecomtik-viral-hooks.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Generate planning assets or render all three real-footage videos"
+        required: true
+        type: choice
+        default: "render"
+        options: [validate, plan, render]
+  schedule:
+    - cron: "32 5 * * 1" # Mondays 09:32 Asia/Dubai (UTC)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecomtik-viral-hook-video-factory
+  cancel-in-progress: false
+
+jobs:
+  editorial:
+    name: Validate and prepare hook ideas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer libraries
+        run: python -m pip install --quiet Pillow numpy imageio-ffmpeg
+      - name: Validate scripts and footage license sources
+        run: python marketing/viral-hooks/render.py validate
+      - name: Prepare editorial plan and captions
+        run: python marketing/viral-hooks/render.py plan
+      - name: Upload reviewable drafts and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecomtik-hook-ideas-and-captions
+          path: |
+            marketing/viral-hooks/output/WEEKLY_HOOK_BRIEF.md
+            marketing/viral-hooks/output/SOCIAL_CAPTIONS.txt
+            marketing/viral-hooks/output/RIGHTS_AND_SOURCES.md
+          retention-days: 30
+
+  sample-videos:
+    name: Render three original real-footage reels
+    needs: editorial
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'render')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer libraries
+        run: python -m pip install --quiet Pillow numpy imageio-ffmpeg
+      - name: Render and decode-test 3 licensed live-action videos
+        run: python marketing/viral-hooks/render.py render
+      - name: Upload downloadable MP4 video drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecomtik-three-funny-hook-videos
+          path: |
+            marketing/viral-hooks/output/ECOMTIK_*_FUNNY_HOOK.mp4
+            marketing/viral-hooks/output/ECOMTIK_HOOK_VIDEOS_PREVIEW.jpg
+            marketing/viral-hooks/output/SOCIAL_CAPTIONS.txt
+            marketing/viral-hooks/output/RIGHTS_AND_SOURCES.md
+            marketing/viral-hooks/output/render_receipt.json
+          retention-days: 30
